@@ -1,0 +1,10 @@
+# versões sugeridas estáveis (você pode ajustar se preferir outras versões)
+
+pandas
+numpy
+matplotlib
+seaborn
+jupyterlab
+
+# final do arquivo requirements.txt
+
