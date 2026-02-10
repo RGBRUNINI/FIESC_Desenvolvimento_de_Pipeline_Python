@@ -1,0 +1,73 @@
+Dicionário de Dados — vendas_filiais.csv
+
+data venda
+
+Tipo: date (DD/MM/YYYY)
+Descrição: Data em que a venda foi registrada.
+Formato esperado: DD/MM/YYYY
+Observações: Datas inválidas devem ser convertidas para NaT; usar coluna derivada ano_mes para agregações.
+
+filial
+
+Tipo: string
+Descrição: Nome da filial/loja onde a venda ocorreu.
+Exemplo: FLORIANÓPOLIS, JOINVILLE, BLUMENAU
+Observações: Padronizar com strip() e upper(); remover espaços extras e variações de caixa.
+
+produto
+
+Tipo: string
+Descrição: Nome do produto vendido.
+Exemplo: Parafuso M8, Porca M10, Rebite 4mm, Arruela Pressão
+Observações: Manter consistência de nomenclatura para evitar duplicidade de categorias.
+
+quantidade
+
+Tipo: integer (ou float quando necessário)
+Descrição: Quantidade de unidades vendidas na transação.
+Exemplo: 150
+Observações: Valores ausentes devem ser sinalizados; em transformações de exemplo, podem ser imputados com 0 (recomenda-se auditoria). Se decimais aparecerem, manter como float.
+
+valor total
+
+Tipo: numeric (decimal)
+Descrição: Valor total da transação (em moeda local), referente ao total pago naquela linha.
+Formato: usar vírgula decimal ao exportar (ex.: 450,00)
+Observações: Deve corresponder (quando possível) a quantidade * preço_unitário; valores ausentes devem ser sinalizados/imputados conforme regra de negócio.
+
+ano mês
+
+Tipo: string (YYYY-MM) — coluna derivada
+Descrição: Período derivado de data_venda usado para agregações mensais.
+Como obter: datavenda.dt.toperiod('M').astype(str)
+
+unitpriceest
+
+Tipo: numeric (decimal) — coluna derivada
+Descrição: Estimativa do preço unitário calculada como valor_total / quantidade quando quantidade > 0.
+Observações: Usada para diagnóstico; pode ser NaN quando quantidade = 0.
+
+flagbothmissing
+
+Tipo: boolean — coluna derivada
+Descrição: Indica registros onde tanto quantidade quanto valor_total estavam ausentes no arquivo bruto e foram imputados.
+Valores: True / False
+
+flagvalormissing
+
+Tipo: boolean — coluna derivada
+Descrição: Indica registros onde valor_total estava ausente e foi imputado.
+Valores: True / False
+
+flagquantmissing
+
+Tipo: boolean — coluna derivada
+Descrição: Indica registros onde quantidade estava ausente e foi imputada.
+Valores: True / False
+
+Notas gerais
+
+Separador do CSV: ponto‑e‑vírgula (;)
+Separador decimal: vírgula (,)
+Encoding recomendado: UTF‑8 (UTF‑8 with BOM para compatibilidade com Excel)
+Recomendações: preservar flags de imputação para permitir auditoria; manter o arquivo vendasfiliaisclean.csv (camada tratada) com todas as colunas acima para rastreabilidade.

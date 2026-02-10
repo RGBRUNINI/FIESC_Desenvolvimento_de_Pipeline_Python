@@ -263,3 +263,9 @@ if __name__ == "__main__":
     main()
 
 # Fim do script aula1_etl_python.py
+
+
+
+path = Path(r"C:\Users\Rodrigo\Documents\Documentação\FIESC\projeto\dados\nao_processado\vendas_filiais.csv") 
+df = pd.read_csv(path, sep=";", decimal=",", encoding="utf-8") 
+print(df.head(5).to_string(index=False))
