@@ -2,7 +2,7 @@
 # Pipeline ETL para o dataset de vendas 
 # Aula 1: Desenvolvimento de Pipeline para ETL/ELT com Python - FIESC
 # Autor: Prof. Rodrigo Garcia Brunini
-# Repositorio Github:
+# Repositorio Github: https://github.com/RGBRUNINI/FIESC_Desenvolvimento_de_Pipeline_Python.git
 
 
 """

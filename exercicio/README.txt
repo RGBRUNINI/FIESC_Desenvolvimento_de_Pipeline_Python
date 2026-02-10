@@ -1,0 +1,1 @@
+Use esses dados para replicar o que foi aprendido em aula e fixar os conceitos fundamentais de ETL com o python.
