@@ -150,4 +150,5 @@ Em caso de dúvidas ou para solicitar adaptações, contate:
 
 Prof. Rodrigo Garcia Brunini
 Linkedin: www.linkedin.com/in/rgbrunini
-Github: https://github.com/RGBRUNINI
+Github: https://github.com/RGBRUNINI# FIESC_Desenvolvimento_de_Pipeline_Python
+Mini Projeto: Trilha Analista de Dados e Visualização - Pipelines de Dados com Python (ETL/ELT)
