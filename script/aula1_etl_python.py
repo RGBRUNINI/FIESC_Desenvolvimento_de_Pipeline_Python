@@ -26,6 +26,7 @@ from pathlib import Path
 
 import pandas as pd
 import numpy as np
+import matplotlib.pyplot as plt
 
 # (Opcional) import para visualização rápida de checagem local
 # import matplotlib.pyplot as plt
@@ -253,21 +254,56 @@ def main():
     # 3) Aggregate
     df_agg = aggregate(df_clean)
 
+    # -------------------------
+    # Gráfico: Receita mensal por filial
+    # -------------------------
+    import matplotlib.pyplot as plt
+
+    GRAFICO_DIR = Path(r"C:\Users\Rodrigo\Documents\Documentação\FIESC\projeto\grafico")
+    GRAFICO_DIR.mkdir(parents=True, exist_ok=True)
+    GRAFICO_PATH = GRAFICO_DIR / "receita_mensal_por_filial.png"
+
+        # -------------------------
+    # Gráfico: Receita total por filial
+    # -------------------------
+
+    df_plot = (
+        df_agg
+        .groupby("filial", as_index=False)
+        .agg(receita_total=("receita_total", "sum"))
+        .sort_values("receita_total", ascending=False)
+    )
+
+    plt.figure(figsize=(10, 6))
+    plt.bar(df_plot["filial"], df_plot["receita_total"])
+    plt.title("Receita Total por Filial")
+    plt.xlabel("Filial")
+    plt.ylabel("Receita Total")
+    plt.xticks(rotation=45, ha="right")
+    plt.tight_layout()
+    plt.savefig(GRAFICO_PATH, dpi=300)
+    plt.close()
+
+
     # 4) Load
     load(df_clean, df_agg, OUTPUT_CLEANED, OUTPUT_AGGREGATED)
 
     print("Pipeline concluído com sucesso.")
 
 
+# Visualizar os dados não processados e resultados processados 
 if __name__ == "__main__":
     main()
 
+    # Visualizar os dados não processados e resultados processados
+    print("\nHead do CSV bruto (não processado):")
+    print(pd.read_csv(INPUT_PATH, sep=";", decimal=",").head(20))
+
+    print("\nHead do CSV de dados limpos:")
+    print(pd.read_csv(OUTPUT_CLEANED, sep=";", decimal=",").head(20))
+
+    print("\nHead do CSV de dados agregados:")
+    print(pd.read_csv(OUTPUT_AGGREGATED, sep=";", decimal=",").head(20))
+
+
 # Fim do script aula1_etl_python.py
-
-
-
-path = Path(r"C:\Users\Rodrigo\Documents\Documentação\FIESC\projeto\dados\nao_processado\vendas_filiais.csv") 
-df = pd.read_csv(path, sep=";", decimal=",", encoding="utf-8") 
-print(df.head(5).to_string(index=False))
-
-
